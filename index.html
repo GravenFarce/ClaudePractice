@@ -30,6 +30,13 @@ a.l{margin-top:auto;text-align:center;background:#222;color:#fff;border-radius:8
 button.add{border-radius:8px;background:#fff;border:1px solid #222;padding:7px;font-size:14px}
 button.add.in{background:#dff3e4;border-color:#2f7d4a}
 .ship{margin:16px 24px 0;padding:12px 16px;background:#fff8e1;border-radius:10px;font-size:13px}
+@media (max-width:640px){
+header{position:static;padding:14px 12px}h1{font-size:18px}.bar{gap:6px}button{padding:6px 11px;font-size:13px}
+.cart,.ship{margin:12px 10px 0;padding:10px 10px}.cart table{font-size:13px}.cart .hm{display:none}.cart th,.cart td{padding:6px 4px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 10px}
+.img{height:130px}.b{padding:8px;gap:4px}.n{font-size:13px}.p{font-size:16px}.m{font-size:11px}
+button.add,a.l{font-size:12px;padding:7px 4px}}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>🎄 Karácsonyi ajándéklista – Anna és Dani</h1>
 <div class="sub">Csak raktáron lévő, 4000 Ft feletti termékek (Regio és JátékNet ellenőrizve: 2026. december 2.). Az Alza, az argep és az eMAG-os tételeket nem ellenőriztem.</div>
@@ -47,10 +54,10 @@ function clearCart(){cart={};save();draw();showCart()}
 function ft(n){return n.toLocaleString('hu-HU')+' Ft'}
 function showCart(){var el=document.getElementById('cart');var ks=Object.keys(cart).map(Number).filter(function(i){return D[i]});
 if(!ks.length){el.innerHTML='<div class="empty">Még nincs kiválasztott tétel. Az alábbi kártyákon a „Hozzáadás” gombbal tehetsz ide termékeket.</div>';return}
-var tot=0,sd=0,sa=0,unk=0,h='<table><thead><tr><th>Tétel</th><th>Kinek</th><th>Bolt</th><th class="r">Ár</th><th></th></tr></thead><tbody>';
+var tot=0,sd=0,sa=0,unk=0,h='<table><thead><tr><th>Tétel</th><th>Kinek</th><th class="hm">Bolt</th><th class="r">Ár</th><th></th></tr></thead><tbody>';
 ks.forEach(function(i){var d=D[i],p=(typeof d[2]=='number')?d[2]:null;if(p===null)unk++;else{tot+=p;if(d[0]=='Dani')sd+=p;else sa+=p}
-var ok=d[5].indexOf('http')==0;h+='<tr><td>'+(ok?'<a href="'+d[5]+'" target="_blank" rel="noopener">'+d[1]+'</a>':d[1])+'</td><td>'+d[0]+'</td><td>'+d[4]+'</td><td class="r">'+(p===null?'ár: nézd meg':ft(p))+'</td><td class="r"><button class="x" onclick="tog('+i+')">✕</button></td></tr>'});
-h+='</tbody><tfoot><tr class="sub"><td colspan="3">Dani összesen</td><td class="r">'+ft(sd)+'</td><td></td></tr><tr class="sub"><td colspan="3">Anna összesen</td><td class="r">'+ft(sa)+'</td><td></td></tr><tr><td colspan="3">Végösszeg ('+ks.length+' tétel)</td><td class="r">'+ft(tot)+'</td><td></td></tr></tfoot></table>';
+var ok=d[5].indexOf('http')==0;h+='<tr><td>'+(ok?'<a href="'+d[5]+'" target="_blank" rel="noopener">'+d[1]+'</a>':d[1])+'</td><td>'+d[0]+'</td><td class="hm">'+d[4]+'</td><td class="r">'+(p===null?'ár: nézd meg':ft(p))+'</td><td class="r"><button class="x" onclick="tog('+i+')">✕</button></td></tr>'});
+h+='</tbody><tfoot><tr class="sub"><td colspan="2">Dani összesen</td><td class="hm"></td><td class="r">'+ft(sd)+'</td><td></td></tr><tr class="sub"><td colspan="2">Anna összesen</td><td class="hm"></td><td class="r">'+ft(sa)+'</td><td></td></tr><tr><td colspan="2">Végösszeg ('+ks.length+' tétel)</td><td class="hm"></td><td class="r">'+ft(tot)+'</td><td></td></tr></tfoot></table>';
 if(unk)h+='<div class="m" style="margin-top:6px">'+unk+' tétel ára ismeretlen, az nincs benne a végösszegben.</div>';
 h+='<div style="margin-top:8px"><button onclick="clearCart()">Kosár ürítése</button></div>';el.innerHTML=h}
 function fm(n){return (n===''||n==null)?'ár: nézd meg':n.toLocaleString('hu-HU')+' Ft'}
